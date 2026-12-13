@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -6,7 +7,8 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/srilakshmiaraja2005/student-maven-demo.git'
+                git branch: 'main',
+                    url: 'https://github.com/srilakshmiaraja2005/student-maven-demo.git'
             }
         }
 
@@ -24,7 +26,6 @@ pipeline {
     }
 
     post {
-
         success {
             echo 'BUILD SUCCESSFUL!'
         }
